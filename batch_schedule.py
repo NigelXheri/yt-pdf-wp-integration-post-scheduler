@@ -85,6 +85,7 @@ def run(pdf_path: str, start_page: int, end_page: int | None,
             if "Cannot schedule post" in str(e):
                 print(f"\nNo scheduled video for {d.isoformat()} "
                       f"(page {page}).")
+                print(f'ERROR: {str(e)}')
                 print("Stopping: reached the end of the uploaded schedule.")
                 break
             raise  # e.g. date_gmt in the past — real error, don't swallow
