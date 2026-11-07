@@ -69,7 +69,7 @@ def fetch_thumbnail(video_id: str, video_title: str | None = None,
             "yt-dlp",
             "--cookies", cookies,
             "--download-sections", f"*{at_seconds}-{at_seconds + 2}",
-            "-f", "bv*[height<=1080]/bv*/b",
+            "-f", "bv*[protocol^=m3u8][height<=1080]",
             "-o", clip_template,
             f"https://www.youtube.com/watch?v={video_id}",
         ], video_id)
