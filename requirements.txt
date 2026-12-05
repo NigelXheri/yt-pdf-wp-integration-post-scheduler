@@ -14,7 +14,7 @@ google-auth-httplib2==0.2.0
 # --- Extra ---
 argparse
 pymupdf==1.28.2
-yt-dlp==2026.8.19
+yt-dlp==2026.11.23    # >= 2026.11.23: ships the fixed EJS player preprocessor; older builds fail YouTube's n challenge with "a.addOnDisposeCallback is not a function"
 deno>=2.3.0
 yt-dlp-ejs==0.8.0
 

@@ -404,6 +404,7 @@ rest-api-post-scheduler-for-wordpress/
 | `date_gmt … is not in the future` | The video's publish time has passed, so WordPress would not schedule it. |
 | `Cookie file 'cookies.txt' not found` | Export your YouTube cookies (see Setup step 4). |
 | `yt-dlp failed …` | Cookies are stale or rotated. Re-export them. Keep `yt-dlp`, `deno` and `yt-dlp-ejs` up to date. |
+| `a.addOnDisposeCallback is not a function` / `n challenge solving failed` / `Only images are available` | The EJS player preprocessor in yt-dlp is too old for YouTube's current player JS. It is not a cookie or deno problem. Upgrade to `yt-dlp>=2026.11.23` (`pip install -U "yt-dlp==2026.11.23"` inside the venv) and re-run. |
 | `FileNotFoundError: 'cwebp'` or `'ffmpeg'` | Install the system packages: `sudo apt install ffmpeg webp`. |
 | `Featured image rejected: sent X, WP stored None` | The post was written but WordPress dropped `featured_media`. Check that the user may upload media and the theme supports featured images. |
 | `401` / `403` from WordPress | Wrong user or Application Password, or a security plugin blocks REST or Basic auth. |

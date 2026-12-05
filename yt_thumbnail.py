@@ -69,7 +69,15 @@ def fetch_thumbnail(video_id: str, video_title: str | None = None,
             "yt-dlp",
             "--cookies", cookies,
             "--download-sections", f"*{at_seconds}-{at_seconds + 2}",
-            "-f", "bv*[protocol^=m3u8][height<=1080]",
+            # DASH (protocol "https"), not HLS: with --download-sections,
+            # yt-dlp hands HLS to ffmpeg, which writes an audio-only clip
+            # (and ffmpeg then fails with "does not contain any stream").
+            # h264 is preferred over AV1/VP9 for fast, well-supported
+            # frame extraction, with plain best-video as a fallback.
+            "-f", (
+                "bv*[protocol^=https][height<=1080][vcodec^=avc1]"
+                "/bv*[protocol^=https][height<=1080]"
+            ),
             "-o", clip_template,
             f"https://www.youtube.com/watch?v={video_id}",
         ], video_id)
